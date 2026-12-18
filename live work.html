@@ -174,7 +174,7 @@ header {
     border-color: var(--blue);
 }
 
-/* STATIC AND CAROUSEL POST SIZE: 1080 x 1350 */
+/* STATIC AND CAROUSEL POST SIZE */
 
 .image-card img {
     width: 100%;
@@ -223,8 +223,6 @@ header {
     border-color: var(--blue);
 }
 
-/* AI REEL SIZE: 9:16 */
-
 .reel-card video {
     width: 100%;
     aspect-ratio: 9 / 16;
@@ -246,8 +244,6 @@ header {
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
-
-/* SEO AUDIT SCREENSHOT SIZE: 1800 x 1900 */
 
 .screenshot-card.seo-audit-card img {
     width: 100%;
@@ -347,6 +343,84 @@ header {
     line-height: 1.8;
 }
 
+/* META ADS DETAILS */
+
+.meta-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.meta-box {
+    background: #ffffff;
+    border: 1px solid #e1e6ef;
+    border-radius: 9px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.meta-box:hover {
+    border-color: var(--blue);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.meta-box h3 {
+    color: var(--blue);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.meta-box p,
+.meta-box li {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.meta-box ul {
+    padding-left: 20px;
+}
+
+.meta-box.full-width {
+    grid-column: 1 / -1;
+}
+
+.meta-value {
+    font-weight: 600;
+    color: #19212a;
+}
+
+.primary-copy {
+    white-space: pre-line;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.performance-card {
+    background: #f5f7fb;
+    border: 1px solid #e1e6ef;
+    border-radius: 8px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.performance-card h4 {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.performance-card p {
+    font-size: 21px;
+    color: var(--blue);
+    font-weight: 700;
+}
+
 /* SEPARATOR */
 
 .section-divider {
@@ -377,6 +451,10 @@ footer p {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .performance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
 @media(max-width: 600px) {
@@ -404,8 +482,17 @@ footer p {
     .image-grid,
     .blog-grid,
     .screenshot-grid,
-    .reel-grid {
+    .reel-grid,
+    .meta-details {
         grid-template-columns: 1fr;
+    }
+
+    .meta-box.full-width {
+        grid-column: auto;
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .work-section {
@@ -478,16 +565,14 @@ footer p {
     <div class="image-grid">
 
         <div class="image-card">
-            <img src="showcase.png"
-                 alt="Static Social Media Post">
+            <img src="showcase.png" alt="Static Social Media Post">
             <div class="card-info">
                 <h3>Brand Promotion Strategy</h3>
             </div>
         </div>
 
         <div class="image-card">
-            <img src="limits.png"
-                 alt="Static Social Media Post">
+            <img src="limits.png" alt="Static Social Media Post">
             <div class="card-info">
                 <h3>Creative Visual Concept</h3>
             </div>
@@ -525,8 +610,7 @@ footer p {
     <div class="image-grid">
 
         <div class="image-card">
-            <img src="live-client-work/carousel-post-1.png"
-                 alt="First Carousel Post">
+            <img src="live-client-work/carousel-post-1.png" alt="First Carousel Post">
             <div class="card-info">
                 <h3>Carousel Post 01</h3>
                 <p>Informative Social Media Content</p>
@@ -534,8 +618,7 @@ footer p {
         </div>
 
         <div class="image-card">
-            <img src="live-client-work/carousel-post-2.png"
-                 alt="Second Carousel Post">
+            <img src="live-client-work/carousel-post-2.png" alt="Second Carousel Post">
             <div class="card-info">
                 <h3>Carousel Post 02</h3>
                 <p>Creative Multi-Slide Content</p>
@@ -574,25 +657,17 @@ footer p {
     <div class="reel-grid">
 
         <div class="reel-card">
-
             <video controls preload="metadata">
-                <source src="reel3.mp4"
-                        type="video/mp4">
+                <source src="reel3.mp4" type="video/mp4">
             </video>
-
             <h3>Reel 01</h3>
-
         </div>
 
         <div class="reel-card">
-
             <video controls preload="metadata">
-                <source src="reel4.mp4"
-                        type="video/mp4">
+                <source src="reel4.mp4" type="video/mp4">
             </video>
-
             <h3>Reel 02</h3>
-
         </div>
 
     </div>
@@ -627,21 +702,13 @@ footer p {
     <div class="screenshot-grid">
 
         <div class="screenshot-card seo-audit-card">
-
-            <img src="arto.png"
-                 alt="SEO Audit Screenshot">
-
+            <img src="arto.png" alt="SEO Audit Screenshot">
             <p>Artologyplus SEO Audit</p>
-
         </div>
 
         <div class="screenshot-card seo-audit-card">
-
-            <img src="mdi.png"
-                 alt="SEO Audit Screenshot">
-
+            <img src="mdi.png" alt="SEO Audit Screenshot">
             <p>MDIDM INFOWAY SEO Audit</p>
-
         </div>
 
     </div>
@@ -676,78 +743,39 @@ footer p {
     <div class="blog-grid">
 
         <div class="blog-card">
-
-            <img src="blog5.png"
-                 alt="Blog One">
-
+            <img src="blog5.png" alt="Blog One">
             <div class="blog-content">
-
                 <h3>december 3,2026</h3>
-
-                <p>
-                   Why Customers Choose Competitors Over Your Business
-                </p>
-
-                <a
-                    class="read-more"
-                    href="https://artologyplusbranding.blogspot.com/2026/12/why-customers-choose-competitors-over.html"
-                >
+                <p>Why Customers Choose Competitors Over Your Business</p>
+                <a class="read-more" href="https://artologyplusbranding.blogspot.com/2026/12/why-customers-choose-competitors-over.html">
                     Read More
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
-
             </div>
-
         </div>
 
         <div class="blog-card">
-
-            <img src="blog6.png"
-                 alt="Blog Two">
-
+            <img src="blog6.png" alt="Blog Two">
             <div class="blog-content">
-
                 <h3>december 3, 2026</h3>
-
-                <p>
-                   Branding Mistakes That Could Be Costing You Customers
-                </p>
-
-                <a
-                    class="read-more"
-                    href="https://artologyplusbranding.blogspot.com/2026/12/branding-mistakes-that-could-be-costing.html"
-                >
+                <p>Branding Mistakes That Could Be Costing You Customers</p>
+                <a class="read-more" href="https://artologyplusbranding.blogspot.com/2026/12/branding-mistakes-that-could-be-costing.html">
                     Read More
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
-
             </div>
-
         </div>
 
         <div class="blog-card">
-
-            <img src="blog7.png"
-                 alt="Blog Three">
-
+            <img src="blog7.png" alt="Blog Three">
             <div class="blog-content">
-
                 <h3>december 3, 2026</h3>
-
-                <p>
-                   Is Your Business Invisible Online? Here's How Branding Can Help
-                </p>
-
-                <a
-                    class="read-more"
-                    href="https://artologyplusbranding.blogspot.com/2026/12/is-your-business-invisible-online-heres.html"
-                >
+                <p>Is Your Business Invisible Online? Here's How Branding Can Help</p>
+                <a class="read-more" href="https://artologyplusbranding.blogspot.com/2026/12/is-your-business-invisible-online-heres.html">
                     Read More
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
-
             </div>
-
         </div>
 
     </div>
@@ -781,21 +809,13 @@ footer p {
     <div class="screenshot-grid">
 
         <div class="screenshot-card">
-
-            <img src="live-client-work/google-ads-1.png"
-                 alt="Google Ads Screenshot">
-
+            <img src="live-client-work/google-ads-1.png" alt="Google Ads Screenshot">
             <p>Google Ads Campaign Screenshot 01</p>
-
         </div>
 
         <div class="screenshot-card">
-
-            <img src="live-client-work/google-ads-2.png"
-                 alt="Google Ads Screenshot">
-
+            <img src="live-client-work/google-ads-2.png" alt="Google Ads Screenshot">
             <p>Google Ads Campaign Screenshot 02</p>
-
         </div>
 
     </div>
@@ -821,7 +841,7 @@ footer p {
 <div class="section-divider"></div>
 
 
-<!-- 07 META ADS -->
+<!-- 07 META ADS - CAMPAIGN DETAILS -->
 
 <section class="work-section">
 
@@ -834,44 +854,208 @@ footer p {
         <h2>Meta <span>Ads</span></h2>
 
         <p>
-            Facebook and Instagram advertising campaign activities
-            focused on audience targeting and campaign performance.
+            Physiotherapy Clinic Social Media Marketing Campaign
+            managed through Meta Ads Manager.
         </p>
 
     </div>
 
-    <div class="screenshot-grid">
 
-        <div class="screenshot-card">
+    <!-- CAMPAIGN PERFORMANCE -->
 
-            <img src="live-client-work/meta-ads-1.png"
-                 alt="Meta Ads Screenshot">
+    <div class="performance-grid">
 
-            <p>Meta Ads Screenshot 01</p>
+        <div class="performance-card">
+            <h4>Total Amount Spent</h4>
+            <p>₹1,000</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Total Leads</h4>
+            <p>10</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Cost Per Lead</h4>
+            <p>₹100</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Daily Budget</h4>
+            <p>₹100</p>
+        </div>
+
+    </div>
+
+
+    <div class="meta-details">
+
+        <!-- CAMPAIGN SETUP -->
+
+        <div class="meta-box">
+
+            <h3><i class="fa-solid fa-bullhorn"></i> Campaign Setup</h3>
+
+            <p><span class="meta-value">Campaign Name:</span> physio image</p>
+
+            <p><span class="meta-value">Campaign Objective:</span> Leads</p>
+
+            <p><span class="meta-value">Daily Budget:</span> ₹100</p>
+
+            <p><span class="meta-value">Conversion Location:</span> Calls</p>
+
+            <p><span class="meta-value">Ad Name:</span> physio image</p>
+
+            <p><span class="meta-value">Ad Format:</span> Single Image Ad</p>
+
+            <p><span class="meta-value">Call To Action:</span> Contact Us</p>
 
         </div>
 
-        <div class="screenshot-card">
 
-            <img src="live-client-work/meta-ads-2.png"
-                 alt="Meta Ads Screenshot">
+        <!-- CAMPAIGN DURATION -->
 
-            <p>Meta Ads Screenshot 02</p>
+        <div class="meta-box">
+
+            <h3><i class="fa-regular fa-calendar"></i> Campaign Duration & Results</h3>
+
+            <p><span class="meta-value">Ad Start Date:</span> [Enter Start Date]</p>
+
+            <p><span class="meta-value">Ad End Date:</span> [Enter End Date]</p>
+
+            <p><span class="meta-value">Total Duration:</span> [Enter Number of Days]</p>
+
+            <p><span class="meta-value">Total Impressions:</span> [Enter Impressions]</p>
+
+            <p><span class="meta-value">Total Amount Spent:</span> ₹1,000</p>
+
+            <p><span class="meta-value">Total Leads Generated:</span> 10</p>
+
+            <p><span class="meta-value">Cost Per Lead:</span> ₹100</p>
+
+        </div>
+
+
+        <!-- LOCATION TARGETING -->
+
+        <div class="meta-box full-width">
+
+            <h3><i class="fa-solid fa-location-dot"></i> Location Targeting</h3>
+
+            <p><span class="meta-value">Excluded Location:</span> Rajkot</p>
+
+            <p><span class="meta-value">Included Locations:</span></p>
+
+            <ul>
+                <li>Ahmedabad</li>
+                <li>Surat</li>
+                <li>Junagadh</li>
+                <li>Vadodara</li>
+                <li>Bharuch</li>
+                <li>Jamnagar</li>
+                <li>Morbi</li>
+                <li>Gandhinagar</li>
+                <li>Bhuj</li>
+                <li>Vapi</li>
+                <li>Amreli</li>
+                <li>Mehsana</li>
+            </ul>
+
+        </div>
+
+
+        <!-- AUDIENCE TARGETING -->
+
+        <div class="meta-box full-width">
+
+            <h3><i class="fa-solid fa-users"></i> Target Audience</h3>
+
+            <p><span class="meta-value">Age Group:</span> 30 to 65</p>
+
+            <p><span class="meta-value">Audience Type:</span> Physiotherapy & Healthcare Professionals</p>
+
+            <p><span class="meta-value">Detailed Targeting:</span></p>
+
+            <ul>
+                <li>Senior Physiotherapist</li>
+                <li>Consultant Physiotherapist</li>
+                <li>Physiotherapist</li>
+                <li>Physical Therapist</li>
+                <li>Physiotherapy Director</li>
+                <li>Rehabilitation</li>
+                <li>Physical Therapy Director</li>
+                <li>Director of Rehabilitation</li>
+                <li>Healthcare Entrepreneur</li>
+                <li>Consultant Physician</li>
+                <li>Orthopedic Doctor</li>
+                <li>General Physician</li>
+                <li>Rehabilitation Specialist</li>
+                <li>Head Physiotherapist</li>
+            </ul>
+
+        </div>
+
+
+        <!-- PRIMARY TEXT -->
+
+        <div class="meta-box full-width">
+
+            <h3><i class="fa-solid fa-pen-to-square"></i> Primary Text</h3>
+
+            <p class="primary-copy">આ વર્ષે પોસ્ટ ઘણી કરી… પણ નવા Physiotherapy Patients કેટલા મળ્યા?
+
+ડૉક્ટર સાહેબ, તમારી Clinic માં ઉત્તમ સારવારની સુવિધા છે, પરંતુ શું તમારી Clinic Online યોગ્ય લોકો સુધી પહોંચી રહી છે?
+
+માત્ર Social Media પોસ્ટ કરવાથી નહીં, યોગ્ય Digital Marketing Strategy થી તમારી Clinic ની Online Presence મજબૂત બનાવો.
+
+ArtologyPlus સાથે મેળવો:
+
+✅ Professional Social Media Marketing
+✅ Creative Posts & Reels
+✅ Facebook & Instagram Ads
+✅ Google SEO & Visibility
+✅ Professional Website Development
+✅ Clinic Branding
+
+તમારી Physiotherapy Clinic ને Digital રીતે Grow કરવા માંગો છો?
+
+📞 આજે જ સંપર્ક કરો: 90235 44435
+
+ArtologyPlus – Your Name It, We Design It.</p>
+
+        </div>
+
+
+        <!-- HEADLINE & DESCRIPTION -->
+
+        <div class="meta-box full-width">
+
+            <h3><i class="fa-solid fa-heading"></i> Headline & Call Description</h3>
+
+            <p><span class="meta-value">Headline:</span> Grow Your Physiotherapy Clinic</p>
+
+            <p><span class="meta-value">Call Description:</span> Professional Branding & Digital Marketing for Physiotherapy Clinics.</p>
 
         </div>
 
     </div>
 
+
+    <!-- CAMPAIGN SUMMARY -->
+
     <div class="project-description">
 
-        <h3>Campaign Overview</h3>
+        <h3>Campaign Overview & Results</h3>
 
         <p>
-            Explored Meta Ads campaign setup, audience targeting,
-            ad creatives, and campaign objectives. Learned how
-            Facebook and Instagram advertising can help businesses
-            connect with their target audience, improve brand
-            awareness, and support lead generation goals.
+            Created and managed a Meta Ads campaign for ArtologyPlus
+            to promote Social Media Marketing and Digital Marketing
+            services for Physiotherapy Clinics. The campaign focused
+            on healthcare professionals, including physiotherapists
+            and doctors, across selected cities while excluding Rajkot.
+            The campaign generated 10 leads with a total advertising
+            spend of ₹1,000, resulting in an average Cost Per Lead
+            of ₹100.
         </p>
 
     </div>
