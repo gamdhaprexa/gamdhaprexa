@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +12,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -199,6 +197,103 @@ header {
     font-size: 12px;
     margin-top: 6px;
     line-height: 1.7;
+}
+
+/* CAROUSEL SLIDER */
+
+.carousel-wrapper {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 55px;
+}
+
+.carousel-viewport {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.45s ease;
+    will-change: transform;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.carousel-slide .image-card {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d8deea;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--blue);
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+    transition: 0.25s ease;
+}
+
+.carousel-arrow:hover {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+}
+
+.carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.carousel-prev {
+    left: 0;
+}
+
+.carousel-next {
+    right: 0;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: #cbd2df;
+    cursor: pointer;
+    padding: 0;
+}
+
+.carousel-dot.active {
+    background: var(--blue);
+    width: 22px;
+    border-radius: 10px;
+}
+
+.carousel-count {
+    text-align: center;
+    color: var(--grey);
+    font-size: 11px;
+    margin-top: 9px;
 }
 
 /* REELS */
@@ -445,7 +540,6 @@ footer p {
 /* RESPONSIVE */
 
 @media(max-width: 900px) {
-
     .image-grid,
     .blog-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -454,11 +548,9 @@ footer p {
     .performance-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media(max-width: 600px) {
-
     .container {
         width: 90%;
     }
@@ -499,8 +591,16 @@ footer p {
         padding: 55px 0;
     }
 
-}
+    .carousel-wrapper {
+        padding: 0 42px;
+    }
 
+    .carousel-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+}
 </style>
 </head>
 
@@ -509,27 +609,19 @@ footer p {
 <!-- NAVBAR -->
 
 <header>
-
     <nav class="navbar">
-
-        <a href="index.html" class="logo">
-            Prexa<span>.</span>
-        </a>
+        <a href="index.html" class="logo">Prexa<span>.</span></a>
 
         <a href="index.html#work" class="back-btn">
             <i class="fa-solid fa-arrow-left"></i>
             Back to Portfolio
         </a>
-
     </nav>
-
 </header>
-
 
 <!-- HERO -->
 
 <section class="hero">
-
     <p class="hero-label">REAL-WORLD PROJECTS</p>
 
     <h1>Live <span>Client Work</span></h1>
@@ -539,18 +631,14 @@ footer p {
         creative content, SEO activities, advertising campaigns,
         and analytics work completed through real-world experience.
     </p>
-
 </section>
-
 
 <!-- 01 STATIC POSTS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">01 / SOCIAL MEDIA DESIGN</p>
 
         <h2>Static <span>Posts</span></h2>
@@ -559,7 +647,6 @@ footer p {
             Creative social media designs developed to communicate
             brand messages and build a consistent visual identity.
         </p>
-
     </div>
 
     <div class="image-grid">
@@ -581,20 +668,16 @@ footer p {
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 02 CAROUSEL POSTS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">02 / CONTENT STRATEGY</p>
 
         <h2>Carousel <span>Posts</span></h2>
@@ -604,44 +687,81 @@ footer p {
             information, maintain audience interest, and present
             brand messages in an engaging format.
         </p>
-
     </div>
 
-    <div class="image-grid">
+    <div class="carousel-wrapper" id="carouselPosts">
 
-        <div class="image-card">
-            <img src="live-client-work/carousel-post-1.png" alt="First Carousel Post">
-            <div class="card-info">
-                <h3>Carousel Post 01</h3>
-                <p>Informative Social Media Content</p>
+        <button class="carousel-arrow carousel-prev"
+                type="button"
+                aria-label="Previous carousel post"
+                onclick="moveCarousel(-1)">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="carousel-viewport">
+            <div class="carousel-track" id="carouselTrack">
+
+                <div class="carousel-slide">
+                    <div class="image-card">
+                        <img src="live-client-work/carousel-post-1.png"
+                             alt="First Carousel Post">
+
+                        <div class="card-info">
+                            <h3>Carousel Post 01</h3>
+                            <p>Informative Social Media Content</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-slide">
+                    <div class="image-card">
+                        <img src="live-client-work/carousel-post-2.png"
+                             alt="Second Carousel Post">
+
+                        <div class="card-info">
+                            <h3>Carousel Post 02</h3>
+                            <p>Creative Multi-Slide Content</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
-        <div class="image-card">
-            <img src="live-client-work/carousel-post-2.png" alt="Second Carousel Post">
-            <div class="card-info">
-                <h3>Carousel Post 02</h3>
-                <p>Creative Multi-Slide Content</p>
-            </div>
+        <button class="carousel-arrow carousel-next"
+                type="button"
+                aria-label="Next carousel post"
+                onclick="moveCarousel(1)">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots">
+            <button class="carousel-dot active"
+                    type="button"
+                    aria-label="Show carousel post 1"
+                    onclick="goToCarousel(0)"></button>
+
+            <button class="carousel-dot"
+                    type="button"
+                    aria-label="Show carousel post 2"
+                    onclick="goToCarousel(1)"></button>
         </div>
+
+        <p class="carousel-count" id="carouselCount">1 / 2</p>
 
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 03 AI REELS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">03 / VIDEO MARKETING</p>
 
         <h2>AI <span>Reels</span></h2>
@@ -651,7 +771,6 @@ footer p {
             focusing on visual storytelling, brand awareness,
             and audience engagement.
         </p>
-
     </div>
 
     <div class="reel-grid">
@@ -673,20 +792,16 @@ footer p {
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 04 SEO AUDIT -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">04 / SEARCH ENGINE OPTIMIZATION</p>
 
         <h2>SEO <span>Audit</span></h2>
@@ -696,7 +811,6 @@ footer p {
             identifying optimization opportunities and improving
             website search engine performance.
         </p>
-
     </div>
 
     <div class="screenshot-grid">
@@ -714,20 +828,16 @@ footer p {
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 05 BLOGS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">05 / CONTENT MARKETING</p>
 
         <h2>Blog <span>Writing</span></h2>
@@ -737,7 +847,6 @@ footer p {
             relevant topics, useful information, keyword placement,
             and engaging writing.
         </p>
-
     </div>
 
     <div class="blog-grid">
@@ -781,20 +890,16 @@ footer p {
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 06 GOOGLE ADS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">06 / PAID ADVERTISING</p>
 
         <h2>Google <span>Ads</span></h2>
@@ -803,7 +908,6 @@ footer p {
             Google Ads campaign activities and advertising
             performance analysis.
         </p>
-
     </div>
 
     <div class="screenshot-grid">
@@ -821,7 +925,6 @@ footer p {
     </div>
 
     <div class="project-description">
-
         <h3>Campaign Overview</h3>
 
         <p>
@@ -831,24 +934,19 @@ footer p {
             helps businesses reach relevant audiences and generate
             potential leads through targeted campaigns.
         </p>
-
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- 07 META ADS - CAMPAIGN DETAILS -->
 
 <section class="work-section">
-
 <div class="container">
 
     <div class="section-heading">
-
         <p class="section-label">07 / SOCIAL MEDIA ADVERTISING</p>
 
         <h2>Meta <span>Ads</span></h2>
@@ -857,11 +955,7 @@ footer p {
             Physiotherapy Clinic Social Media Marketing Campaign
             managed through Meta Ads Manager.
         </p>
-
     </div>
-
-
-    <!-- CAMPAIGN PERFORMANCE -->
 
     <div class="performance-grid">
 
@@ -887,63 +981,36 @@ footer p {
 
     </div>
 
-
     <div class="meta-details">
 
-        <!-- CAMPAIGN SETUP -->
-
         <div class="meta-box">
-
             <h3><i class="fa-solid fa-bullhorn"></i> Campaign Setup</h3>
 
             <p><span class="meta-value">Campaign Name:</span> physio image</p>
-
             <p><span class="meta-value">Campaign Objective:</span> Leads</p>
-
             <p><span class="meta-value">Daily Budget:</span> ₹100</p>
-
             <p><span class="meta-value">Conversion Location:</span> Calls</p>
-
             <p><span class="meta-value">Ad Name:</span> physio image</p>
-
             <p><span class="meta-value">Ad Format:</span> Single Image Ad</p>
-
             <p><span class="meta-value">Call To Action:</span> Contact Us</p>
-
         </div>
 
-
-        <!-- CAMPAIGN DURATION -->
-
         <div class="meta-box">
-
             <h3><i class="fa-regular fa-calendar"></i> Campaign Duration & Results</h3>
 
             <p><span class="meta-value">Ad Start Date:</span> [Enter Start Date]</p>
-
             <p><span class="meta-value">Ad End Date:</span> [Enter End Date]</p>
-
             <p><span class="meta-value">Total Duration:</span> [Enter Number of Days]</p>
-
             <p><span class="meta-value">Total Impressions:</span> [Enter Impressions]</p>
-
             <p><span class="meta-value">Total Amount Spent:</span> ₹1,000</p>
-
             <p><span class="meta-value">Total Leads Generated:</span> 10</p>
-
             <p><span class="meta-value">Cost Per Lead:</span> ₹100</p>
-
         </div>
 
-
-        <!-- LOCATION TARGETING -->
-
         <div class="meta-box full-width">
-
             <h3><i class="fa-solid fa-location-dot"></i> Location Targeting</h3>
 
             <p><span class="meta-value">Excluded Location:</span> Rajkot</p>
-
             <p><span class="meta-value">Included Locations:</span></p>
 
             <ul>
@@ -960,20 +1027,13 @@ footer p {
                 <li>Amreli</li>
                 <li>Mehsana</li>
             </ul>
-
         </div>
 
-
-        <!-- AUDIENCE TARGETING -->
-
         <div class="meta-box full-width">
-
             <h3><i class="fa-solid fa-users"></i> Target Audience</h3>
 
             <p><span class="meta-value">Age Group:</span> 30 to 65</p>
-
             <p><span class="meta-value">Audience Type:</span> Physiotherapy & Healthcare Professionals</p>
-
             <p><span class="meta-value">Detailed Targeting:</span></p>
 
             <ul>
@@ -992,14 +1052,9 @@ footer p {
                 <li>Rehabilitation Specialist</li>
                 <li>Head Physiotherapist</li>
             </ul>
-
         </div>
 
-
-        <!-- PRIMARY TEXT -->
-
         <div class="meta-box full-width">
-
             <h3><i class="fa-solid fa-pen-to-square"></i> Primary Text</h3>
 
             <p class="primary-copy">આ વર્ષે પોસ્ટ ઘણી કરી… પણ નવા Physiotherapy Patients કેટલા મળ્યા?
@@ -1022,29 +1077,18 @@ ArtologyPlus સાથે મેળવો:
 📞 આજે જ સંપર્ક કરો: 90235 44435
 
 ArtologyPlus – Your Name It, We Design It.</p>
-
         </div>
 
-
-        <!-- HEADLINE & DESCRIPTION -->
-
         <div class="meta-box full-width">
-
             <h3><i class="fa-solid fa-heading"></i> Headline & Call Description</h3>
 
             <p><span class="meta-value">Headline:</span> Grow Your Physiotherapy Clinic</p>
-
             <p><span class="meta-value">Call Description:</span> Professional Branding & Digital Marketing for Physiotherapy Clinics.</p>
-
         </div>
 
     </div>
 
-
-    <!-- CAMPAIGN SUMMARY -->
-
     <div class="project-description">
-
         <h3>Campaign Overview & Results</h3>
 
         <p>
@@ -1057,25 +1101,64 @@ ArtologyPlus – Your Name It, We Design It.</p>
             spend of ₹1,000, resulting in an average Cost Per Lead
             of ₹100.
         </p>
-
     </div>
 
 </div>
-
 </section>
 
 <div class="section-divider"></div>
 
-
 <!-- FOOTER -->
 
 <footer>
-
-    <p>
-        © 2026 Prexa Gamdha | Live Client Work
-    </p>
-
+    <p>© 2026 Prexa Gamdha | Live Client Work</p>
 </footer>
+
+<!-- CAROUSEL JAVASCRIPT -->
+
+<script>
+let currentCarousel = 0;
+const totalCarouselSlides = 2;
+
+function updateCarousel() {
+    const track = document.getElementById('carouselTrack');
+    const dots = document.querySelectorAll('#carouselPosts .carousel-dot');
+    const count = document.getElementById('carouselCount');
+    const prev = document.querySelector('#carouselPosts .carousel-prev');
+    const next = document.querySelector('#carouselPosts .carousel-next');
+
+    track.style.transform = `translateX(-${currentCarousel * 100}%)`;
+
+    dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentCarousel);
+    });
+
+    count.textContent = `${currentCarousel + 1} / ${totalCarouselSlides}`;
+
+    prev.disabled = currentCarousel === 0;
+    next.disabled = currentCarousel === totalCarouselSlides - 1;
+}
+
+function moveCarousel(direction) {
+    currentCarousel = Math.max(
+        0,
+        Math.min(totalCarouselSlides - 1, currentCarousel + direction)
+    );
+
+    updateCarousel();
+}
+
+function goToCarousel(index) {
+    currentCarousel = Math.max(
+        0,
+        Math.min(totalCarouselSlides - 1, index)
+    );
+
+    updateCarousel();
+}
+
+document.addEventListener('DOMContentLoaded', updateCarousel);
+</script>
 
 </body>
 </html>
