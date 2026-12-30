@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,6 @@
 <title>Live Client Work | Prexa Gamdha</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
 <style>
@@ -201,11 +199,26 @@ header {
 
 /* CAROUSEL SLIDER */
 
+.carousel-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    align-items: start;
+}
+
+.carousel-box-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
 .carousel-wrapper {
     position: relative;
+    width: 100%;
     max-width: 520px;
     margin: 0 auto;
-    padding: 0 55px;
+    padding: 0 45px;
 }
 
 .carousel-viewport {
@@ -271,6 +284,7 @@ header {
     justify-content: center;
     gap: 8px;
     margin-top: 18px;
+    flex-wrap: wrap;
 }
 
 .carousel-dot {
@@ -438,6 +452,17 @@ header {
     line-height: 1.8;
 }
 
+/* READ MORE */
+
+.read-more {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
 /* META ADS DETAILS */
 
 .meta-details {
@@ -574,6 +599,7 @@ footer p {
     .image-grid,
     .blog-grid,
     .screenshot-grid,
+    .carousel-boxes,
     .reel-grid,
     .meta-details {
         grid-template-columns: 1fr;
@@ -652,14 +678,14 @@ footer p {
     <div class="image-grid">
 
         <div class="image-card">
-            <img src="carousel1.png" alt="Static Social Media Post">
+            <img src="showcase.png" alt="Static Social Media Post">
             <div class="card-info">
                 <h3>Brand Promotion Strategy</h3>
             </div>
         </div>
 
         <div class="image-card">
-            <img src="carousel2.png" alt="Static Social Media Post">
+            <img src="limits.png" alt="Static Social Media Post">
             <div class="card-info">
                 <h3>Creative Visual Concept</h3>
             </div>
@@ -689,149 +715,277 @@ footer p {
         </p>
     </div>
 
-    <div class="carousel-wrapper" id="carouselPosts">
+    <div class="carousel-boxes">
 
-        <button class="carousel-arrow carousel-prev"
-                type="button"
-                aria-label="Previous carousel post"
-                onclick="moveCarousel(-1)">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
+        <!-- FIRST CAROUSEL: carousel1.png TO carousel9.png -->
 
-        <div class="carousel-viewport">
-            <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-box">
 
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel1.png"
-                             alt="First Carousel Post">
+            <h3 class="carousel-box-title">Carousel Post 01</h3>
 
-                        <div class="card-info">
-                            <h3>Carousel Post 01</h3>
-                            <p>Informative Social Media Content</p>
+            <div class="carousel-wrapper" id="carouselPosts">
+
+                <button class="carousel-arrow carousel-prev"
+                        type="button"
+                        aria-label="Previous slide"
+                        onclick="moveCarousel('carouselPosts', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel1.png" alt="Carousel Post 01 slide 1">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 01</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
                         </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel2.png" alt="Carousel Post 01 slide 2">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 02</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel3.png" alt="Carousel Post 01 slide 3">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 03</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel4.png" alt="Carousel Post 01 slide 4">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 04</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel5.png" alt="Carousel Post 01 slide 5">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 05</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel6.png" alt="Carousel Post 01 slide 6">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 06</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel7.png" alt="Carousel Post 01 slide 7">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 07</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel8.png" alt="Carousel Post 01 slide 8">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 08</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel9.png" alt="Carousel Post 01 slide 9">
+                                <div class="card-info">
+                                    <h3>Carousel Post 01 - Slide 09</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
 
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel2.png"
-                             alt="Second Carousel Post">
+                <button class="carousel-arrow carousel-next"
+                        type="button"
+                        aria-label="Next slide"
+                        onclick="moveCarousel('carouselPosts', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
 
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
+                <div class="carousel-dots">
+                    <button class="carousel-dot active" type="button" aria-label="Slide 1" onclick="goToCarousel('carouselPosts', 0)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 2" onclick="goToCarousel('carouselPosts', 1)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 3" onclick="goToCarousel('carouselPosts', 2)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 4" onclick="goToCarousel('carouselPosts', 3)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 5" onclick="goToCarousel('carouselPosts', 4)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 6" onclick="goToCarousel('carouselPosts', 5)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 7" onclick="goToCarousel('carouselPosts', 6)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 8" onclick="goToCarousel('carouselPosts', 7)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 9" onclick="goToCarousel('carouselPosts', 8)"></button>
                 </div>
 
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel3.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel4.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel5.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel6.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel7.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel8.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="carousel-slide">
-                    <div class="image-card">
-                        <img src="carousel9.png"
-                             alt="Second Carousel Post">
-
-                        <div class="card-info">
-                            <h3>Carousel Post 02</h3>
-                            <p>Creative Multi-Slide Content</p>
-                        </div>
-                    </div>
-                </div>
+                <p class="carousel-count">1 / 9</p>
 
             </div>
         </div>
 
-        <button class="carousel-arrow carousel-next"
-                type="button"
-                aria-label="Next carousel post"
-                onclick="moveCarousel(1)">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
+        <!-- SECOND CAROUSEL: carousel10.png TO carousel18.png -->
 
-        <div class="carousel-dots">
-            <button class="carousel-dot active"
-                    type="button"
-                    aria-label="Show carousel post 1"
-                    onclick="goToCarousel(0)"></button>
+        <div class="carousel-box">
 
-            <button class="carousel-dot"
-                    type="button"
-                    aria-label="Show carousel post 2"
-                    onclick="goToCarousel(1)"></button>
+            <h3 class="carousel-box-title">Carousel Post 02</h3>
+
+            <div class="carousel-wrapper" id="carouselPosts2">
+
+                <button class="carousel-arrow carousel-prev"
+                        type="button"
+                        aria-label="Previous slide"
+                        onclick="moveCarousel('carouselPosts2', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel10.png" alt="Carousel Post 02 slide 1">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 01</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel11.png" alt="Carousel Post 02 slide 2">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 02</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel12.png" alt="Carousel Post 02 slide 3">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 03</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel13.png" alt="Carousel Post 02 slide 4">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 04</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel14.png" alt="Carousel Post 02 slide 5">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 05</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel15.png" alt="Carousel Post 02 slide 6">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 06</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel16.png" alt="Carousel Post 02 slide 7">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 07</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel17.png" alt="Carousel Post 02 slide 8">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 08</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-slide">
+                            <div class="image-card">
+                                <img src="carousel18.png" alt="Carousel Post 02 slide 9">
+                                <div class="card-info">
+                                    <h3>Carousel Post 02 - Slide 09</h3>
+                                    <p>Creative Multi-Slide Content</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button class="carousel-arrow carousel-next"
+                        type="button"
+                        aria-label="Next slide"
+                        onclick="moveCarousel('carouselPosts2', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-dots">
+                    <button class="carousel-dot active" type="button" aria-label="Slide 1" onclick="goToCarousel('carouselPosts2', 0)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 2" onclick="goToCarousel('carouselPosts2', 1)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 3" onclick="goToCarousel('carouselPosts2', 2)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 4" onclick="goToCarousel('carouselPosts2', 3)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 5" onclick="goToCarousel('carouselPosts2', 4)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 6" onclick="goToCarousel('carouselPosts2', 5)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 7" onclick="goToCarousel('carouselPosts2', 6)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 8" onclick="goToCarousel('carouselPosts2', 7)"></button>
+                    <button class="carousel-dot" type="button" aria-label="Slide 9" onclick="goToCarousel('carouselPosts2', 8)"></button>
+                </div>
+
+                <p class="carousel-count">1 / 9</p>
+
+            </div>
         </div>
-
-        <p class="carousel-count" id="carouselCount">1 / 2</p>
 
     </div>
 
@@ -1201,47 +1355,76 @@ ArtologyPlus – Your Name It, We Design It.</p>
 <!-- CAROUSEL JAVASCRIPT -->
 
 <script>
-let currentCarousel = 0;
-const totalCarouselSlides = 2;
 
-function updateCarousel() {
-    const track = document.getElementById('carouselTrack');
-    const dots = document.querySelectorAll('#carouselPosts .carousel-dot');
-    const count = document.getElementById('carouselCount');
-    const prev = document.querySelector('#carouselPosts .carousel-prev');
-    const next = document.querySelector('#carouselPosts .carousel-next');
+const carouselStates = {
+    carouselPosts: 0,
+    carouselPosts2: 0
+};
 
-    track.style.transform = `translateX(-${currentCarousel * 100}%)`;
+function updateCarousel(carouselId) {
+
+    const wrapper = document.getElementById(carouselId);
+
+    if (!wrapper) return;
+
+    const track = wrapper.querySelector('.carousel-track');
+    const slides = wrapper.querySelectorAll('.carousel-slide');
+    const dots = wrapper.querySelectorAll('.carousel-dot');
+    const count = wrapper.querySelector('.carousel-count');
+    const prev = wrapper.querySelector('.carousel-prev');
+    const next = wrapper.querySelector('.carousel-next');
+
+    const total = slides.length;
+    const current = carouselStates[carouselId];
+
+    track.style.transform = `translateX(-${current * 100}%)`;
 
     dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentCarousel);
+        dot.classList.toggle('active', index === current);
     });
 
-    count.textContent = `${currentCarousel + 1} / ${totalCarouselSlides}`;
+    count.textContent = `${current + 1} / ${total}`;
 
-    prev.disabled = currentCarousel === 0;
-    next.disabled = currentCarousel === totalCarouselSlides - 1;
+    prev.disabled = current === 0;
+    next.disabled = current === total - 1;
 }
 
-function moveCarousel(direction) {
-    currentCarousel = Math.max(
+function moveCarousel(carouselId, direction) {
+
+    const wrapper = document.getElementById(carouselId);
+    const total = wrapper.querySelectorAll('.carousel-slide').length;
+
+    carouselStates[carouselId] = Math.max(
         0,
-        Math.min(totalCarouselSlides - 1, currentCarousel + direction)
+        Math.min(
+            total - 1,
+            carouselStates[carouselId] + direction
+        )
     );
 
-    updateCarousel();
+    updateCarousel(carouselId);
 }
 
-function goToCarousel(index) {
-    currentCarousel = Math.max(
+function goToCarousel(carouselId, index) {
+
+    const wrapper = document.getElementById(carouselId);
+    const total = wrapper.querySelectorAll('.carousel-slide').length;
+
+    carouselStates[carouselId] = Math.max(
         0,
-        Math.min(totalCarouselSlides - 1, index)
+        Math.min(total - 1, index)
     );
 
-    updateCarousel();
+    updateCarousel(carouselId);
 }
 
-document.addEventListener('DOMContentLoaded', updateCarousel);
+document.addEventListener('DOMContentLoaded', function() {
+
+    updateCarousel('carouselPosts');
+    updateCarousel('carouselPosts2');
+
+});
+
 </script>
 
 </body>
